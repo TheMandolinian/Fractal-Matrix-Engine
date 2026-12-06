@@ -30,14 +30,16 @@ Initial scope includes:
 - deterministic malformed and noncanonical SRA rejection;
 - baseline SRA cryptographic commitment profile `FME-SRA-COMMITMENT-V1`;
 - deterministic SRA commitment generation through the registered
-  `FME/SINGULARITY/V1` preimage and hash-suite pipeline.
+  `FME/SINGULARITY/V1` preimage and hash-suite pipeline;
+- baseline Stable SRA Identity profile `FME-SRA-STABLE-IDENTITY-V1`;
+- deterministic typed Stable SRA Identity derivation through the original
+  historical SRA commitment.
 
 The initial scope does not include:
 
 - HashHelix accepted-event authority;
 - Authority Domain materialization;
 - Stable Authority Identity;
-- Stable SRA identity derivation;
 - MMR history commitments;
 - authenticated state trees;
 - Proof Capsules;

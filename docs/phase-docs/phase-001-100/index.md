@@ -14,6 +14,7 @@ This index is the chronological implementation ledger for FME phases 001–100.
 | 008 | Baseline Registered SHA-2 Digest Execution | SEALED | `443275a8` | `07130bf3` | `40b31897` |
 | 009 | Baseline Singularity Root Artifact Canonical Serialization | SEALED | `ff1ca940` | `4dab2f5b` | `5b2b547` |
 | 010 | Baseline SRA Commitment Profile | SEALED | `96276106` | `ccd092d4` | `72017c56` |
+| 011 | SRA Stable Identity Derivation | DOCUMENTATION CLOSEOUT IN PROGRESS | `e853dc9b` | — | — |
 
 The distinct anchor-repair lifecycle begins with Phase 006. For phases that
 predate that lifecycle, a dash in the Anchor Repair column means that no
@@ -130,8 +131,18 @@ See:
 
 `phase 010/closeout.md`
 
+## Phase 011 — SRA Stable Identity Derivation
+
+Establishes deterministic stable identity of the canonical historical SRA
+through its original typed commitment without introducing an additional
+cryptographic digest operation or operational authority.
+
+See:
+
+`phase 011/closeout.md`
+
 ## Current Position
 
 Last sealed phase: **010**
 
-Current phase: **none**
+Current phase: **011 — documentation closeout in progress**
