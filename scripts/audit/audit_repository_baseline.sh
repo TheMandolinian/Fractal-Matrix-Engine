@@ -287,26 +287,28 @@ phase_012_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_012_repair_anchor" == '`f296d85`' ]] \
     || fail "Phase 012 repair anchor is incorrect"
 
-python3 - <<'ANCHORS'
-from pathlib import Path
+phase_013="docs/phase-docs/phase-001-100/phase 013/closeout.md"
 
-root = Path("docs/phase-docs/phase-001-100")
-expected = {
-    ("index.md", "| 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |"),
-    ("phase 013/closeout.md", "`PENDING_AFTER_ANCHOR_REPAIR_MERGE`"),
-}
-actual = []
-for p in root.rglob("*"):
-    if p.is_file():
-        for line in p.read_text().splitlines():
-            if "PENDING_AFTER_" in line:
-                actual.append((str(p.relative_to(root)), line))
+grep -Fxq '| 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `20bc6ae` |' "$phase_index" \
+    || fail "Phase 013 sealed ledger entry is incorrect"
 
-if len(actual) != len(expected) or set(actual) != expected:
-    raise SystemExit("Phase 013 pending-anchor audit: FAIL")
+grep -Fxq 'Status: **SEALED**' "$phase_013" \
+    || fail "Phase 013 closeout status is incorrect"
 
-print("Phase 013 pending-anchor audit: PASS")
-ANCHORS
+[[ "$(awk '/^Implementation merge anchor:/{getline; getline; print; exit}' "$phase_013")" == '`e4cdd25`' ]] \
+    || fail "Phase 013 Implementation merge anchor is incorrect"
+
+[[ "$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_013")" == '`0dc5825`' ]] \
+    || fail "Phase 013 Documentation merge anchor is incorrect"
+
+[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_013")" == '`20bc6ae`' ]] \
+    || fail "Phase 013 Anchor repair merge is incorrect"
+
+if grep -RIn 'PENDING_AFTER_' \
+    docs/phase-docs/phase-001-100 >/dev/null
+then
+    fail "pending phase anchor remains in phase documentation"
+fi
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 
