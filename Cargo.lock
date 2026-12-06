@@ -52,6 +52,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fme-authority"
+version = "0.1.0"
+dependencies = [
+ "fme-crypto",
+ "fme-sra",
+]
+
+[[package]]
 name = "fme-crypto"
 version = "0.1.0"
 dependencies = [

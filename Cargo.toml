@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/fme-authority",
     "crates/fme-crypto",
     "crates/fme-fer",
     "crates/fme-sra",
