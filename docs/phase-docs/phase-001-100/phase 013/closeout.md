@@ -12,7 +12,7 @@ Documentation merge anchor:
 
 Anchor repair merge:
 
-`PENDING_AFTER_ANCHOR_REPAIR_MERGE`
+`20bc6ae`
 
 ## Implemented Scope
 
