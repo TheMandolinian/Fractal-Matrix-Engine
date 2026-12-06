@@ -12,7 +12,7 @@ Documentation merge anchor:
 
 Anchor repair merge:
 
-`PENDING_AFTER_ANCHOR_REPAIR_MERGE`
+`f296d85`
 
 ## Objective
 
@@ -134,7 +134,17 @@ The resulting documentation merge anchor is:
 This value was obtained from Git after the documentation
 merge existed.
 
-The anchor-repair merge remains unresolved until its
-corresponding merge exists.
+The anchor-repair pull request #27 was subsequently
+squash-merged into main.
+
+The resulting anchor-repair merge is:
+
+`f296d85`
+
+This value was obtained from Git after the anchor-repair
+merge existed.
+
+This record-only backfill is bookkeeping and does not
+create a fourth Phase 012 lifecycle anchor.
 
 No lifecycle anchor is predicted or fabricated.

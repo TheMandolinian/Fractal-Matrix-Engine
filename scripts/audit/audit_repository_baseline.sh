@@ -265,7 +265,7 @@ phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 grep -Fq 'Current phase: **none**' "$phase_index" \
     || fail "Phase 012 current position is incorrect"
 
-grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
+grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |' "$phase_index" \
     || fail "Phase 012 sealed ledger entry is incorrect"
 
 grep -Fxq 'Status: **SEALED**' "$phase_012" \
@@ -280,37 +280,14 @@ phase_012_documentation_anchor="$(awk '/^Documentation merge anchor:/{getline; g
     || fail "Phase 012 documentation anchor is incorrect"
 
 phase_012_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_012")"
-[[ "$phase_012_repair_anchor" == '`PENDING_AFTER_ANCHOR_REPAIR_MERGE`' ]] \
+[[ "$phase_012_repair_anchor" == '`f296d85`' ]] \
     || fail "Phase 012 repair anchor is incorrect"
 
-python3 - <<'LIFECYCLE_PY'
-from pathlib import Path
-import re
-from collections import Counter
-
-base = Path("docs/phase-docs/phase-001-100")
-expected = {
-    base / "index.md": Counter({
-        "PENDING_AFTER_ANCHOR_REPAIR_MERGE": 1,
-    }),
-    base / "phase 012/closeout.md": Counter({
-        "PENDING_AFTER_ANCHOR_REPAIR_MERGE": 1,
-    }),
-}
-
-actual = {}
-for path in base.rglob("*"):
-    if path.is_file():
-        tokens = Counter(re.findall(
-            r"PENDING_AFTER_[A-Z_]+",
-            path.read_text()
-        ))
-        if tokens:
-            actual[path] = tokens
-
-if actual != expected:
-    raise SystemExit("Unexpected pending lifecycle anchors: FAIL")
-LIFECYCLE_PY
+if grep -RIn 'PENDING_AFTER_' \
+    docs/phase-docs/phase-001-100 >/dev/null
+then
+    fail "pending phase anchor remains in phase documentation"
+fi
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 
