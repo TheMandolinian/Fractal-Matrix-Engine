@@ -237,7 +237,7 @@ phase_010_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 grep -Fq 'Last sealed phase: **011**' "$phase_index" \
     || fail "Phase 011 is not recorded as the last sealed phase"
 
-grep -Fq '| 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | — |' "$phase_index" \
+grep -Fq '| 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | `7a0394cd` |' "$phase_index" \
     || fail "Phase 011 sealed ledger entry is incorrect"
 
 grep -Fq 'Status: **SEALED**' "$phase_011" \
@@ -251,8 +251,8 @@ phase_011_documentation_anchor="$(awk '/^Documentation merge anchor:/{getline; g
     || fail "Phase 011 documentation merge anchor is incorrect"
 
 phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_011")"
-[[ "$phase_011_repair_anchor" == '`—`' ]] \
-    || fail "Phase 011 anchor-repair merge must remain unresolved until repair merge exists"
+[[ "$phase_011_repair_anchor" == '`7a0394cd`' ]] \
+    || fail "Phase 011 anchor-repair merge is incorrect"
 
 grep -Fq 'Current phase: **none**' "$phase_index" \
     || fail "Phase 011 sealed position is incorrect"
