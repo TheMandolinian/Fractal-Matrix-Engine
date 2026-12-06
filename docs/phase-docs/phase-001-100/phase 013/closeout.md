@@ -1,6 +1,6 @@
 # Phase 013 — Primary Trunk Declaration Contract
 
-Status: **IMPLEMENTED**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`PENDING_AFTER_DOCUMENTATION_MERGE`
+`0dc5825`
 
 Anchor repair merge:
 
