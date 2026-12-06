@@ -130,3 +130,22 @@ The profile does not define:
 `Stable SRA Identity != structural authorization`
 
 `candidate declaration != accepted declaration`
+
+## FME-PRIMARY-TRUNK-DECLARATION-V1
+
+Status: **implemented declaration contract / not accepted authority**
+
+Phase 013 implements:
+
+- typed `PrimaryTrunkDeclarationV1`;
+- historical Stable SRA Identity retention;
+- nonempty opaque declaration material;
+- deterministic path and material rejection;
+- private fields and deterministic value semantics.
+
+Acceptance, authorization, canonical wire serialization,
+topology placement, and operational materialization remain deferred.
+
+`prospective declaration != accepted declaration`
+
+`declaration equality != Stable Authority Identity`

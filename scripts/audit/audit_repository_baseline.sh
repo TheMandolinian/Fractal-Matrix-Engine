@@ -266,7 +266,7 @@ phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_011_repair_anchor" == '`7a0394cd`' ]] \
     || fail "Phase 011 anchor-repair merge is incorrect"
 
-grep -Fq 'Current phase: **none**' "$phase_index" \
+grep -Fq 'Current phase: **013**' "$phase_index" \
     || fail "Phase 012 current position is incorrect"
 
 grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |' "$phase_index" \
@@ -287,11 +287,27 @@ phase_012_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_012_repair_anchor" == '`f296d85`' ]] \
     || fail "Phase 012 repair anchor is incorrect"
 
-if grep -RIn 'PENDING_AFTER_' \
-    docs/phase-docs/phase-001-100 >/dev/null
-then
-    fail "pending phase anchor remains in phase documentation"
-fi
+python3 - <<'ANCHORS'
+from pathlib import Path
+
+root = Path("docs/phase-docs/phase-001-100")
+expected = {
+    ("index.md", "| 013 | Primary Trunk Declaration Contract | IMPLEMENTED | `e4cdd25` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |"),
+    ("phase 013/closeout.md", "`PENDING_AFTER_DOCUMENTATION_MERGE`"),
+    ("phase 013/closeout.md", "`PENDING_AFTER_ANCHOR_REPAIR_MERGE`"),
+}
+actual = []
+for p in root.rglob("*"):
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            if "PENDING_AFTER_" in line:
+                actual.append((str(p.relative_to(root)), line))
+
+if len(actual) != len(expected) or set(actual) != expected:
+    raise SystemExit("Phase 013 pending-anchor audit: FAIL")
+
+print("Phase 013 pending-anchor audit: PASS")
+ANCHORS
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 
