@@ -27,6 +27,13 @@ required_files=(
     "scripts/audit/audit_phase_008_registered_sha2_digest.py"
     "scripts/audit/audit_phase_009_sra_canonical_serialization.py"
     "scripts/audit/audit_phase_010_sra_commitment_profile.py"
+    "scripts/audit/audit_phase_011_sra_stable_identity.py"
+    "scripts/conformance/generate_sra_identity_v1.py"
+    "conformance/sra-identity-v1/SRA_IDENTITY_V1.md"
+    "conformance/sra-identity-v1/sra-identity-v1.json"
+    "crates/fme-sra/src/identity_v1.rs"
+    "crates/fme-sra/tests/identity_v1.rs"
+    "crates/fme-sra/tests/identity_conformance_v1.rs"
     "scripts/conformance/generate_crypto_registry_v1.py"
     "scripts/conformance/generate_crypto_digest_v1.py"
     "scripts/conformance/generate_sra_canonical_v1.py"
@@ -288,6 +295,9 @@ PYTHONDONTWRITEBYTECODE=1 \
 
 PYTHONDONTWRITEBYTECODE=1 \
     python3 scripts/audit/audit_phase_010_sra_commitment_profile.py
+
+PYTHONDONTWRITEBYTECODE=1 \
+    python3 scripts/audit/audit_phase_011_sra_stable_identity.py
 
 printf '%s\n' \
     "repository baseline audit: required files: PASS" \
