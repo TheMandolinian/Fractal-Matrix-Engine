@@ -1,6 +1,6 @@
 # Phase 012 — Authority Domain Materialization Boundary
 
-Status: **IMPLEMENTED**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`PENDING_AFTER_DOCUMENTATION_MERGE`
+`ad0d55c`
 
 Anchor repair merge:
 
@@ -124,7 +124,17 @@ Primary Trunk Declaration Contract.
 The implementation merge anchor was obtained from Git
 after implementation PR #25 was squash-merged into main.
 
-Documentation and anchor-repair merge anchors remain
-unresolved until their corresponding merges exist.
+The documentation closeout was subsequently squash-merged
+into main through PR #26.
+
+The resulting documentation merge anchor is:
+
+`ad0d55c`
+
+This value was obtained from Git after the documentation
+merge existed.
+
+The anchor-repair merge remains unresolved until its
+corresponding merge exists.
 
 No lifecycle anchor is predicted or fabricated.

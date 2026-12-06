@@ -242,8 +242,8 @@ phase_010_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_010_repair_anchor" == '`72017c56`' ]] \
     || fail "Phase 010 anchor-repair merge is incorrect"
 
-grep -Fq 'Last sealed phase: **011**' "$phase_index" \
-    || fail "Phase 011 is not recorded as the last sealed phase"
+grep -Fq 'Last sealed phase: **012**' "$phase_index" \
+    || fail "Phase 012 is not recorded as the last sealed phase"
 
 grep -Fq '| 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | `7a0394cd` |' "$phase_index" \
     || fail "Phase 011 sealed ledger entry is incorrect"
@@ -262,13 +262,13 @@ phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_011_repair_anchor" == '`7a0394cd`' ]] \
     || fail "Phase 011 anchor-repair merge is incorrect"
 
-grep -Fq 'Current phase: **012**' "$phase_index" \
+grep -Fq 'Current phase: **none**' "$phase_index" \
     || fail "Phase 012 current position is incorrect"
 
-grep -Fxq '| 012 | Authority Domain Materialization Boundary | IMPLEMENTED | `52f12ae` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
-    || fail "Phase 012 implemented ledger entry is incorrect"
+grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
+    || fail "Phase 012 sealed ledger entry is incorrect"
 
-grep -Fxq 'Status: **IMPLEMENTED**' "$phase_012" \
+grep -Fxq 'Status: **SEALED**' "$phase_012" \
     || fail "Phase 012 closeout status is incorrect"
 
 phase_012_implementation_anchor="$(awk '/^Implementation merge anchor:/{getline; getline; print; exit}' "$phase_012")"
@@ -276,7 +276,7 @@ phase_012_implementation_anchor="$(awk '/^Implementation merge anchor:/{getline;
     || fail "Phase 012 implementation anchor is incorrect"
 
 phase_012_documentation_anchor="$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_012")"
-[[ "$phase_012_documentation_anchor" == '`PENDING_AFTER_DOCUMENTATION_MERGE`' ]] \
+[[ "$phase_012_documentation_anchor" == '`ad0d55c`' ]] \
     || fail "Phase 012 documentation anchor is incorrect"
 
 phase_012_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_012")"
@@ -291,11 +291,9 @@ from collections import Counter
 base = Path("docs/phase-docs/phase-001-100")
 expected = {
     base / "index.md": Counter({
-        "PENDING_AFTER_DOCUMENTATION_MERGE": 1,
         "PENDING_AFTER_ANCHOR_REPAIR_MERGE": 1,
     }),
     base / "phase 012/closeout.md": Counter({
-        "PENDING_AFTER_DOCUMENTATION_MERGE": 1,
         "PENDING_AFTER_ANCHOR_REPAIR_MERGE": 1,
     }),
 }
