@@ -33,12 +33,16 @@ Initial scope includes:
   `FME/SINGULARITY/V1` preimage and hash-suite pipeline;
 - baseline Stable SRA Identity profile `FME-SRA-STABLE-IDENTITY-V1`;
 - deterministic typed Stable SRA Identity derivation through the original
-  historical SRA commitment.
+  historical SRA commitment;
+- baseline Authority Domain materialization boundary profile
+  `FME-AUTHORITY-MATERIALIZATION-BOUNDARY-V1`;
+- typed prospective materialization candidates retaining historical SRA identity;
+- distinct Primary Trunk and descendant materialization intent.
 
 The initial scope does not include:
 
 - HashHelix accepted-event authority;
-- Authority Domain materialization;
+- operational Authority Domain materialization;
 - Stable Authority Identity;
 - MMR history commitments;
 - authenticated state trees;
