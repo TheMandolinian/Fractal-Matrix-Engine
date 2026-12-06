@@ -96,3 +96,37 @@ The identity profile does not define:
 `historical identity != mutable root configuration`
 
 `root artifact != operational trunk`
+
+## FME-AUTHORITY-MATERIALIZATION-BOUNDARY-V1
+
+Status: **implemented candidate boundary / not operational authority**
+
+Phase 012 freezes and implements:
+
+- dedicated `fme-authority` workspace crate;
+- typed `MaterializationCandidateV1`;
+- typed `MaterializationPathV1`;
+- retention of historical Stable SRA Identity;
+- deterministic candidate value semantics;
+- distinct Primary Trunk and descendant intent;
+- private candidate fields;
+- behavioral and compile-fail test coverage.
+
+The profile does not define:
+
+- accepted structural declarations;
+- operational Authority Domain materialization;
+- Primary Trunk declaration schemas;
+- canonical topology descriptors;
+- Stable Authority Identity;
+- structural transition execution;
+- authorization verification;
+- HashHelix accepted-event progression;
+- production wire serialization;
+- cross-domain coordination.
+
+`mathematical possibility != materialized authority`
+
+`Stable SRA Identity != structural authorization`
+
+`candidate declaration != accepted declaration`

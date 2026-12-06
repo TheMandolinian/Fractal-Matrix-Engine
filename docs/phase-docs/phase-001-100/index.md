@@ -15,6 +15,7 @@ This index is the chronological implementation ledger for FME phases 001–100.
 | 009 | Baseline Singularity Root Artifact Canonical Serialization | SEALED | `ff1ca940` | `4dab2f5b` | `5b2b547` |
 | 010 | Baseline SRA Commitment Profile | SEALED | `96276106` | `ccd092d4` | `72017c56` |
 | 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | `7a0394cd` |
+| 012 | Authority Domain Materialization Boundary | IMPLEMENTED | `52f12ae` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |
 
 The distinct anchor-repair lifecycle begins with Phase 006. For phases that
 predate that lifecycle, a dash in the Anchor Repair column means that no
@@ -141,8 +142,18 @@ See:
 
 `phase 011/closeout.md`
 
+## Phase 012 — Authority Domain Materialization Boundary
+
+Establishes typed prospective materialization candidates
+while preserving historical SRA identity and the distinction
+between candidate intent and accepted structural authority.
+
+See:
+
+`phase 012/closeout.md`
+
 ## Current Position
 
 Last sealed phase: **011**
 
-Current phase: **none**
+Current phase: **012**
