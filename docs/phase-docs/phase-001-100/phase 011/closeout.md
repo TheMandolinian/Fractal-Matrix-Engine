@@ -1,6 +1,6 @@
 # Phase 011 — SRA Stable Identity Derivation
 
-Status: **DOCUMENTATION CLOSEOUT IN PROGRESS**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`—`
+`af953f60`
 
 Anchor repair merge:
 
@@ -267,13 +267,21 @@ Identity derivation remains distinct from operational authority.
 The implementation merge anchor above was obtained from Git after the
 Phase 011 implementation pull request was squash-merged into `main`.
 
-The documentation merge anchor will be recorded only after the
-documentation pull request has been squash-merged into `main`.
+The documentation closeout was subsequently squash-merged into `main`.
 
-The anchor-repair merge will be recorded only after its corresponding
-pull request has been squash-merged into `main`.
+The resulting documentation merge anchor is:
 
-No lifecycle anchor may be predicted or fabricated.
+`af953f60`
 
-The subsequent record-only backfill is bookkeeping and does not create
-a fourth Phase 011 lifecycle anchor.
+This value was obtained from Git after the documentation merge existed.
+
+The anchor-repair merge does not yet exist and remains:
+
+`—`
+
+The repair value will not be predicted or fabricated.
+
+After this anchor-repair branch is squash-merged, the real repair merge hash
+must be read from updated `main` and recorded through record-only bookkeeping.
+
+That later bookkeeping does not create a fourth Phase 011 lifecycle anchor.

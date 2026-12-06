@@ -217,9 +217,6 @@ phase_009_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_009_repair_anchor" == '`5b2b547`' ]] \
     || fail "Phase 009 anchor-repair merge is incorrect"
 
-grep -Fq 'Last sealed phase: **010**' "$phase_index" \
-    || fail "Phase 010 is not recorded as the last sealed phase"
-
 grep -Fq '| 010 | Baseline SRA Commitment Profile | SEALED | `96276106` | `ccd092d4` | `72017c56` |' "$phase_index" \
     || fail "Phase 010 sealed ledger entry is incorrect"
 
@@ -237,25 +234,28 @@ phase_010_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_010_repair_anchor" == '`72017c56`' ]] \
     || fail "Phase 010 anchor-repair merge is incorrect"
 
-grep -Fq '| 011 | SRA Stable Identity Derivation | DOCUMENTATION CLOSEOUT IN PROGRESS | `e853dc9b` | — | — |' "$phase_index" \
-    || fail "Phase 011 documentation ledger entry is incorrect"
+grep -Fq 'Last sealed phase: **011**' "$phase_index" \
+    || fail "Phase 011 is not recorded as the last sealed phase"
 
-grep -Fq 'Status: **DOCUMENTATION CLOSEOUT IN PROGRESS**' "$phase_011" \
-    || fail "Phase 011 closeout status is incorrect"
+grep -Fq '| 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | — |' "$phase_index" \
+    || fail "Phase 011 sealed ledger entry is incorrect"
+
+grep -Fq 'Status: **SEALED**' "$phase_011" \
+    || fail "Phase 011 closeout status is not SEALED"
 
 grep -Fq '`e853dc9b`' "$phase_011" \
     || fail "Phase 011 implementation merge anchor is incorrect"
 
 phase_011_documentation_anchor="$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_011")"
-[[ "$phase_011_documentation_anchor" == '`—`' ]] \
-    || fail "Phase 011 premature documentation merge anchor"
+[[ "$phase_011_documentation_anchor" == '`af953f60`' ]] \
+    || fail "Phase 011 documentation merge anchor is incorrect"
 
 phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_011")"
 [[ "$phase_011_repair_anchor" == '`—`' ]] \
-    || fail "Phase 011 premature anchor-repair merge"
+    || fail "Phase 011 anchor-repair merge must remain unresolved until repair merge exists"
 
-grep -Fq 'Current phase: **011 — documentation closeout in progress**' "$phase_index" \
-    || fail "Phase 011 documentation position is incorrect"
+grep -Fq 'Current phase: **none**' "$phase_index" \
+    || fail "Phase 011 sealed position is incorrect"
 
 if grep -RIn 'PENDING_AFTER_' \
     docs/phase-docs/phase-001-100 >/dev/null
