@@ -60,3 +60,39 @@ The commitment profile does not define:
 `SRA commitment != SRA stable identity`
 
 `root artifact != operational trunk`
+
+## FME-SRA-STABLE-IDENTITY-V1
+
+Status: **implemented baseline identity profile / not operational authority**
+
+Phase 011 freezes and implements:
+
+- typed `StableSraIdentityV1`;
+- deterministic `derive_sra_identity`;
+- retention of the original typed SRA commitment;
+- explicit identity profile, domain, hash-suite, and digest interpretation;
+- historical SRA identity preservation semantics;
+- deterministic Rust and secondary Python conformance evidence.
+
+The identity profile introduces no additional cryptographic digest
+operation, semantic domain, or hash suite.
+
+The identity profile does not define:
+
+- production identity wire serialization;
+- Stable Authority Identity;
+- Authority Domain materialization;
+- Primary Trunk authority;
+- cryptographic migration execution;
+- accepted-history commitments;
+- MMR history;
+- authenticated state;
+- Proof Capsules;
+- authorization;
+- cross-domain coordination.
+
+`SRA commitment != SRA stable identity`
+
+`historical identity != mutable root configuration`
+
+`root artifact != operational trunk`
