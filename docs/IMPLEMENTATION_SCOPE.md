@@ -37,7 +37,11 @@ Initial scope includes:
 - baseline Authority Domain materialization boundary profile
   `FME-AUTHORITY-MATERIALIZATION-BOUNDARY-V1`;
 - typed prospective materialization candidates retaining historical SRA identity;
-- distinct Primary Trunk and descendant materialization intent.
+- distinct Primary Trunk and descendant materialization intent;
+- baseline Primary Trunk declaration profile
+  `FME-PRIMARY-TRUNK-DECLARATION-V1`;
+- typed prospective Primary Trunk declarations;
+- deterministic declaration validation and rejection.
 
 The initial scope does not include:
 
