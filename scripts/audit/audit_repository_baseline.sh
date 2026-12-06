@@ -246,8 +246,8 @@ phase_010_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_010_repair_anchor" == '`72017c56`' ]] \
     || fail "Phase 010 anchor-repair merge is incorrect"
 
-grep -Fq 'Last sealed phase: **012**' "$phase_index" \
-    || fail "Phase 012 is not recorded as the last sealed phase"
+grep -Fq 'Last sealed phase: **013**' "$phase_index" \
+    || fail "Phase 013 is not recorded as the last sealed phase"
 
 grep -Fq '| 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | `7a0394cd` |' "$phase_index" \
     || fail "Phase 011 sealed ledger entry is incorrect"
@@ -266,8 +266,8 @@ phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_011_repair_anchor" == '`7a0394cd`' ]] \
     || fail "Phase 011 anchor-repair merge is incorrect"
 
-grep -Fq 'Current phase: **013**' "$phase_index" \
-    || fail "Phase 012 current position is incorrect"
+grep -Fq 'Current phase: **none**' "$phase_index" \
+    || fail "Phase 013 current position is incorrect"
 
 grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |' "$phase_index" \
     || fail "Phase 012 sealed ledger entry is incorrect"
@@ -292,8 +292,7 @@ from pathlib import Path
 
 root = Path("docs/phase-docs/phase-001-100")
 expected = {
-    ("index.md", "| 013 | Primary Trunk Declaration Contract | IMPLEMENTED | `e4cdd25` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |"),
-    ("phase 013/closeout.md", "`PENDING_AFTER_DOCUMENTATION_MERGE`"),
+    ("index.md", "| 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |"),
     ("phase 013/closeout.md", "`PENDING_AFTER_ANCHOR_REPAIR_MERGE`"),
 }
 actual = []
