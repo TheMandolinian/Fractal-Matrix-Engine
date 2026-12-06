@@ -29,6 +29,10 @@ required_files=(
     "scripts/audit/audit_phase_010_sra_commitment_profile.py"
     "scripts/audit/audit_phase_011_sra_stable_identity.py"
     "scripts/audit/audit_phase_012_authority_materialization.py"
+    "scripts/audit/audit_phase_013_primary_trunk.py"
+    "crates/fme-authority/src/primary_trunk_v1.rs"
+    "crates/fme-authority/tests/primary_trunk_v1.rs"
+    "conformance/primary-trunk-declaration-v1/PRIMARY_TRUNK_DECLARATION_V1.md"
     "conformance/authority-materialization-v1/AUTHORITY_MATERIALIZATION_V1.md"
     "crates/fme-authority/Cargo.toml"
     "crates/fme-authority/src/lib.rs"
@@ -346,6 +350,9 @@ PYTHONDONTWRITEBYTECODE=1 \
 
 PYTHONDONTWRITEBYTECODE=1 \
     python3 scripts/audit/audit_phase_012_authority_materialization.py
+
+PYTHONDONTWRITEBYTECODE=1 \
+    python3 scripts/audit/audit_phase_013_primary_trunk.py
 
 printf '%s\n' \
     "repository baseline audit: required files: PASS" \
