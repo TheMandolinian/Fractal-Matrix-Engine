@@ -19,6 +19,7 @@ This index is the chronological implementation ledger for FME phases 001–100.
 | 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `20bc6ae` |
 | 014 | Topology Address Descriptor Canonical Contract | SEALED | `77c4afd` | `3b60ef3` | `95e8a58` |
 | 015 | Stable Authority Domain Identity Derivation | SEALED | `7f8b054` | `1cafcb3` | `6c18af8` |
+| 016 | Canonical Prospective Structural Operation Contract | IMPLEMENTED | `bd61123` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |
 
 The distinct anchor-repair lifecycle begins with Phase 006. For phases that
 predate that lifecycle, a dash in the Anchor Repair column means that no
@@ -188,8 +189,25 @@ See:
 
 `phase 015/closeout.md`
 
+## Phase 016 — Canonical Prospective Structural Operation Contract
+
+Establishes deterministic canonical prospective Primary
+Trunk structural operation encoding through composition
+of sealed Phase 015 identity material.
+
+The FMEO representation preserves the complete canonical
+FMEI payload without additional digest execution.
+
+Operation encoding does not establish authorization,
+structural acceptance, operational materialization,
+or accepted history.
+
+See:
+
+`phase 016/closeout.md`
+
 ## Current Position
 
 Last sealed phase: **015**
 
-Current phase: **none**
+Current phase: **016 — lifecycle documentation**

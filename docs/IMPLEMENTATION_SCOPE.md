@@ -55,7 +55,17 @@ Initial scope includes:
 - explicit declaration, HashHelix Profile, topology, and
   identity hash-suite binding;
 - deterministic prospective Authority Domain identity
-  derivation through registered cryptographic primitives.
+  derivation through registered cryptographic primitives;
+- baseline canonical prospective structural operation profile
+  `FME-STRUCTURAL-OPERATION-V1`;
+- typed `StructuralOperationV1` retaining validated Primary Trunk
+  identity material;
+- deterministic versioned FMEO canonical encoding;
+- explicit prospective Primary Trunk operation discriminator;
+- exact nested Phase 015 FMEI payload preservation;
+- immutable operation material access and typed encoding errors;
+- Rust behavioral and canonical conformance verification;
+- secondary Python FMEO framing reproduction.
 
 The initial scope does not include:
 
@@ -65,6 +75,14 @@ The initial scope does not include:
 - recognition of prospective identities as accepted authority;
 - operational HashHelix Profile validation;
 - accepted structural transition execution;
+- descendant structural operation encoding;
+- standalone FMEO and FMEI wire decoding;
+- structural operation digest generation;
+- complete structural authorization target binding;
+- structural authorization policy and evidence verification;
+- accepted resulting structural lifecycle-state semantics;
+- deterministic placement allocation;
+- duplicate operational materialization prevention;
 - Authority Domain Commitments;
 - MMR history commitments;
 - authenticated state trees;

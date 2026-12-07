@@ -111,6 +111,7 @@ required_files=(
     "docs/phase-docs/phase-001-100/phase 013/closeout.md"
     "docs/phase-docs/phase-001-100/phase 014/closeout.md"
     "docs/phase-docs/phase-001-100/phase 015/closeout.md"
+    "docs/phase-docs/phase-001-100/phase 016/closeout.md"
     "conformance/fer-affine-2d-binary-v1/vectors.json"
     "scripts/conformance/reference_fer_affine_2d_binary_v1.py"
 )
@@ -287,8 +288,8 @@ phase_011_repair_anchor="$(awk '/^Anchor repair merge:/{getline; getline; print;
 [[ "$phase_011_repair_anchor" == '`7a0394cd`' ]] \
     || fail "Phase 011 anchor-repair merge is incorrect"
 
-grep -Fxq 'Current phase: **none**' "$phase_index" \
-    || fail "Phase 015 current position is incorrect"
+grep -Fxq 'Current phase: **016 — lifecycle documentation**' "$phase_index" \
+    || fail "Phase 016 lifecycle position is incorrect"
 
 grep -Fxq '| 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |' "$phase_index" \
     || fail "Phase 012 sealed ledger entry is incorrect"
@@ -359,11 +360,66 @@ grep -Fxq 'Status: **SEALED**' "$phase_015" \
 [[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_015")" == '`6c18af8`' ]] \
     || fail "Phase 015 anchor-repair merge is incorrect"
 
-if grep -RIn 'PENDING_AFTER_' \
-    docs/phase-docs/phase-001-100 >/dev/null
-then
-    fail "pending phase anchor remains in phase documentation"
-fi
+phase_016="docs/phase-docs/phase-001-100/phase 016/closeout.md"
+
+grep -Fxq '| 016 | Canonical Prospective Structural Operation Contract | IMPLEMENTED | `bd61123` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
+    || fail "Phase 016 implementation ledger entry is incorrect"
+
+grep -Fxq 'Status: **IMPLEMENTED**' "$phase_016" \
+    || fail "Phase 016 closeout status is incorrect"
+
+[[ "$(awk '/^Implementation merge anchor:/{getline; getline; print; exit}' "$phase_016")" == '`bd61123`' ]] \
+    || fail "Phase 016 implementation merge anchor is incorrect"
+
+[[ "$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_016")" == '`PENDING_AFTER_DOCUMENTATION_MERGE`' ]] \
+    || fail "Phase 016 documentation marker is incorrect"
+
+[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_016")" == '`PENDING_AFTER_ANCHOR_REPAIR_MERGE`' ]] \
+    || fail "Phase 016 repair marker is incorrect"
+
+# Temporary Phase 016 documentation lifecycle exception.
+# Exactly four marker occurrences across two authorized files.
+
+python3 - <<'PY_PENDING'
+import re
+from pathlib import Path
+
+root = Path("docs/phase-docs/phase-001-100")
+
+expected = {
+    "index.md": [
+        "PENDING_AFTER_DOCUMENTATION_MERGE",
+        "PENDING_AFTER_ANCHOR_REPAIR_MERGE",
+    ],
+    "phase 016/closeout.md": [
+        "PENDING_AFTER_DOCUMENTATION_MERGE",
+        "PENDING_AFTER_ANCHOR_REPAIR_MERGE",
+    ],
+}
+
+actual = {}
+
+for path in root.rglob("*"):
+    if not path.is_file():
+        continue
+
+    markers = re.findall(
+        rb"PENDING_AFTER_[^\\s`|]*",
+        path.read_bytes(),
+    )
+
+    if markers:
+        actual[path.relative_to(root).as_posix()] = [
+            marker.decode("ascii") for marker in markers
+        ]
+
+if actual != expected:
+    raise SystemExit(
+        f"Unexpected pending-anchor inventory: {actual}"
+    )
+
+print("Phase 016 exact four-marker lifecycle exception: PASS")
+PY_PENDING
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 
