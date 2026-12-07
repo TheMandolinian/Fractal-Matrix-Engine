@@ -56,6 +56,7 @@ name = "fme-authority"
 version = "0.1.0"
 dependencies = [
  "fme-crypto",
+ "fme-fer",
  "fme-sra",
 ]
 

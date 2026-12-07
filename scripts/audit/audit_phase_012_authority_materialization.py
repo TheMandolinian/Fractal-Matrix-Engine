@@ -24,9 +24,10 @@ require(
 
 require(
     manifest["dependencies"] == {
-        "fme-sra": {"path": "../fme-sra"}
+        "fme-sra": {"path": "../fme-sra"},
+        "fme-fer": {"path": "../fme-fer"},
     },
-    "production dependency boundary",
+    "production dependency boundary (Phase 014 extension)",
 )
 
 require(
