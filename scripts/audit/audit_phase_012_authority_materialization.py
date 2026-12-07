@@ -26,14 +26,13 @@ require(
     manifest["dependencies"] == {
         "fme-sra": {"path": "../fme-sra"},
         "fme-fer": {"path": "../fme-fer"},
+        "fme-crypto": {"path": "../fme-crypto"},
     },
-    "production dependency boundary (Phase 014 extension)",
+    "production dependency boundary (Phase 015 extension)",
 )
 
 require(
-    manifest["dev-dependencies"] == {
-        "fme-crypto": {"path": "../fme-crypto"}
-    },
+    manifest.get("dev-dependencies", {}) == {},
     "test dependency boundary",
 )
 

@@ -4,9 +4,11 @@
 //!
 //! Phase 012 establishes materialization candidate semantics.
 //!
-//! Candidate construction does not establish accepted structural
-//! authority, operational materialization, authorization,
-//! Stable Authority Identity, or HashHelix event progression.
+//! Phase 015 establishes prospective Primary Trunk identity derivation.
+//!
+//! Candidate construction and identity derivation do not establish
+//! accepted structural authority, operational materialization,
+//! authorization, or HashHelix event progression.
 
 pub mod materialization_v1;
 
@@ -26,4 +28,12 @@ pub use topology_address_v1::{
     BaselineTopologyAddressV1, TOPOLOGY_ADDRESS_MAGIC, TOPOLOGY_ADDRESS_PROFILE_ID,
     TOPOLOGY_ADDRESS_WIRE_VERSION, TopologyAddressDescriptorV1, TopologyAddressErrorV1,
     decode_topology_address, encode_topology_address,
+};
+
+pub mod authority_identity_v1;
+
+pub use authority_identity_v1::{
+    AUTHORITY_IDENTITY_MAGIC, AUTHORITY_IDENTITY_PROFILE_ID, AUTHORITY_IDENTITY_WIRE_VERSION,
+    AuthorityIdentityErrorV1, PrimaryTrunkIdentityMaterialV1, ProspectiveAuthorityIdentityV1,
+    derive_authority_identity, encode_authority_identity_material,
 };

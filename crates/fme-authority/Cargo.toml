@@ -9,6 +9,4 @@ description = "Structural authority boundaries for the Fractal Matrix Engine"
 [dependencies]
 fme-sra = { path = "../fme-sra" }
 fme-fer = { path = "../fme-fer" }
-
-[dev-dependencies]
 fme-crypto = { path = "../fme-crypto" }
