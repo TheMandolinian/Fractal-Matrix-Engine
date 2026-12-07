@@ -1,6 +1,6 @@
 # Phase 016 — Canonical Prospective Structural Operation Contract
 
-Status: **IMPLEMENTED**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`PENDING_AFTER_DOCUMENTATION_MERGE`
+`b18fb91`
 
 Anchor repair merge:
 
@@ -302,8 +302,24 @@ Phase 015 parent were preserved.
 Implementation PR CI and implementation
 main-push CI both passed.
 
-The documentation merge anchor must be recorded
-only after the documentation PR is merged.
+The documentation merge anchor was obtained
+from Git after documentation PR #42 was
+squash-merged into main.
+
+Documentation PR CI passed in 30 seconds.
+Documentation PR CI run: 47742142950.
+
+Documentation main-push CI passed.
+Documentation main-push CI run: 47742437101.
+
+All documentation main-push CI steps passed.
+
+The documentation merge preserved the verified
+documentation tree:
+
+`c76d9a6c3585fade373aa7b8ea81c0ed0f1a673c`
+
+Documentation merge ancestry was verified.
 
 The anchor-repair merge anchor must be recorded
 only after the anchor-repair PR is merged.
