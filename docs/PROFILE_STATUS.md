@@ -20,7 +20,7 @@ Frozen and implemented for the baseline FER profile:
 
 Not yet frozen beyond that baseline wire profile:
 
-- general topology-address descriptor wire encoding;
+- topology-address representations for additional FER profiles;
 - additional coordinate or profile representations;
 - maximum authoritative topology depth;
 - production resource limits;
@@ -149,3 +149,44 @@ topology placement, and operational materialization remain deferred.
 `prospective declaration != accepted declaration`
 
 `declaration equality != Stable Authority Identity`
+
+
+## FME-TOPOLOGY-ADDRESS-DESCRIPTOR-V1
+
+Status: **implemented canonical baseline descriptor / not operational authority**
+
+Phase 014 freezes and implements:
+
+- profile-aware `TopologyAddressDescriptorV1`;
+- validated `BaselineTopologyAddressV1`;
+- complete baseline path retention;
+- deterministic exact FER state derivation;
+- versioned FMET canonical descriptor framing;
+- reuse of Phase 006 canonical path and state encodings;
+- deterministic malformed descriptor rejection;
+- exact path and coordinate consistency verification;
+- 34 canonical descriptor conformance vectors;
+- repository-local secondary Python serialization reproduction.
+
+The baseline binary FER profile is the only supported
+descriptor representation in V1.
+
+Additional FER profiles may define different representations.
+
+The descriptor does not establish:
+
+- accepted structural authority;
+- operational placement;
+- Stable Authority Identity;
+- structural authorization;
+- SRA or namespace ownership;
+- topology migration;
+- cross-domain coordination.
+
+Deployment-specific resource limits remain deferred.
+
+`Topology descriptor != Stable Authority Identity`
+
+`Topology descriptor != structural authorization`
+
+`Canonical representation != cryptographic commitment`
