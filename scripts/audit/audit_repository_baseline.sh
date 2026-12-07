@@ -34,6 +34,12 @@ required_files=(
     "scripts/conformance/generate_topology_address_v1.py"
     "conformance/topology-address-v1/TOPOLOGY_ADDRESS_V1.md"
     "scripts/audit/audit_phase_014_topology_address.py"
+    "scripts/audit/audit_phase_015_authority_identity.py"
+    "scripts/conformance/generate_authority_identity_v1.py"
+    "crates/fme-authority/src/authority_identity_v1.rs"
+    "crates/fme-authority/tests/authority_identity_v1.rs"
+    "conformance/authority-identity-v1/AUTHORITY_IDENTITY_V1.md"
+    "conformance/authority-identity-v1/authority-identity-v1.tsv"
     "crates/fme-authority/src/topology_address_v1.rs"
     "conformance/topology-address-v1/topology-address-v1.tsv"
     "crates/fme-authority/src/primary_trunk_v1.rs"
@@ -398,6 +404,9 @@ PYTHONDONTWRITEBYTECODE=1 \
 
 PYTHONDONTWRITEBYTECODE=1 \
     python3 scripts/audit/audit_phase_014_topology_address.py
+
+PYTHONDONTWRITEBYTECODE=1 \
+    python3 scripts/audit/audit_phase_015_authority_identity.py
 
 printf '%s\n' \
     "repository baseline audit: required files: PASS" \
