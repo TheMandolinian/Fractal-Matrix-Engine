@@ -362,7 +362,7 @@ grep -Fxq 'Status: **SEALED**' "$phase_015" \
 
 phase_016="docs/phase-docs/phase-001-100/phase 016/closeout.md"
 
-grep -Fxq '| 016 | Canonical Prospective Structural Operation Contract | SEALED | `bd61123` | `b18fb91` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
+grep -Fxq '| 016 | Canonical Prospective Structural Operation Contract | SEALED | `bd61123` | `b18fb91` | `5609095` |' "$phase_index" \
     || fail "Phase 016 sealed ledger entry is incorrect"
 
 grep -Fxq 'Status: **SEALED**' "$phase_016" \
@@ -374,50 +374,20 @@ grep -Fxq 'Status: **SEALED**' "$phase_016" \
 [[ "$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_016")" == '`b18fb91`' ]] \
     || fail "Phase 016 documentation merge anchor is incorrect"
 
-[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_016")" == '`PENDING_AFTER_ANCHOR_REPAIR_MERGE`' ]] \
-    || fail "Phase 016 repair marker is incorrect"
+[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_016")" == '`5609095`' ]] \
+    || fail "Phase 016 anchor-repair merge is incorrect"
 
-# Temporary Phase 016 anchor-repair lifecycle exception.
-# Exactly two marker occurrences across two authorized files.
+# No pending lifecycle anchors are permitted in sealed phase documentation.
 
-python3 - <<'PY_PENDING'
-import re
-from pathlib import Path
-
-root = Path("docs/phase-docs/phase-001-100")
-
-expected = {
-    "index.md": [
-        "PENDING_AFTER_ANCHOR_REPAIR_MERGE",
-    ],
-    "phase 016/closeout.md": [
-        "PENDING_AFTER_ANCHOR_REPAIR_MERGE",
-    ],
-}
-
-actual = {}
-
-for path in root.rglob("*"):
-    if not path.is_file():
-        continue
-
-    markers = re.findall(
-        rb"PENDING_AFTER_[^\\s`|]*",
-        path.read_bytes(),
-    )
-
-    if markers:
-        actual[path.relative_to(root).as_posix()] = [
-            marker.decode("ascii") for marker in markers
-        ]
-
-if actual != expected:
-    raise SystemExit(
-        f"Unexpected pending-anchor inventory: {actual}"
-    )
-
-print("Phase 016 exact two-marker lifecycle exception: PASS")
-PY_PENDING
+if grep -RIn 'PENDING_AFTER_' \
+    docs/phase-docs/phase-001-100 >/dev/null
+then
+    fail "pending phase anchor remains in phase documentation"
+else
+    pending_rc=$?
+    [[ "$pending_rc" -eq 1 ]] \
+        || fail "pending phase anchor scan failed"
+fi
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 

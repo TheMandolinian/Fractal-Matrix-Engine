@@ -12,7 +12,7 @@ Documentation merge anchor:
 
 Anchor repair merge:
 
-`PENDING_AFTER_ANCHOR_REPAIR_MERGE`
+`5609095`
 
 ## Objective
 
@@ -321,8 +321,33 @@ documentation tree:
 
 Documentation merge ancestry was verified.
 
-The anchor-repair merge anchor must be recorded
-only after the anchor-repair PR is merged.
+The anchor-repair merge anchor was obtained
+from Git after anchor-repair PR #43 was
+squash-merged into main.
+
+Full anchor-repair merge:
+
+`5609095974f6695ced40a5ac728f7ee8d73f4c9a`
+
+Anchor-repair PR CI passed in 28 seconds.
+Anchor-repair PR CI run: 47743419430.
+
+Anchor-repair main-push CI passed.
+Anchor-repair main-push CI run: 47743654024.
+
+All anchor-repair main-push CI steps passed.
+
+The anchor-repair merge preserved the verified
+anchor-repair tree:
+
+`0219698409034c2e76ccfd089449a99619960a06`
+
+Implementation, documentation, and anchor-repair
+ancestry was verified.
+
+The administrative recording change records the
+actual repair anchor and restores the universal
+pending-anchor prohibition.
 
 The final recording merge is administrative
 bookkeeping, not a fourth architectural
