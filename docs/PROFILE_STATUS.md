@@ -190,3 +190,54 @@ Deployment-specific resource limits remain deferred.
 `Topology descriptor != structural authorization`
 
 `Canonical representation != cryptographic commitment`
+
+## FME-AUTHORITY-STABLE-IDENTITY-V1
+
+Status: **implemented prospective Primary Trunk identity / not accepted authority**
+
+Phase 015 freezes and implements:
+
+- typed `PrimaryTrunkIdentityMaterialV1`;
+- typed `ProspectiveAuthorityIdentityV1`;
+- versioned canonical FMEI identity payload encoding;
+- historical typed Stable SRA Identity binding;
+- exact opaque declaration material binding;
+- explicit declared HashHelix Profile identifier binding;
+- canonical topology descriptor binding;
+- explicit registered identity hash-suite selection;
+- registered `FME/AUTHORITY_DOMAIN/V1` preimage construction;
+- deterministic SHA2-256 and SHA2-512 identity derivation;
+- private identity-bearing fields;
+- 30 positive and 7 negative conformance vectors;
+- repository-local secondary Python reference reproduction.
+
+The identity hash suite may differ from the historical SRA
+hash suite without replacing the historical SRA identity.
+
+HashHelix Profile identifier validation is syntactic only.
+
+The profile does not establish:
+
+- descendant identity derivation;
+- accepted structural authority;
+- operational Authority Domain materialization;
+- authorization verification;
+- operational HashHelix Profile validation;
+- standalone identity wire decoding;
+- structural transition execution;
+- identity migration or reparenting;
+- Authority Domain Commitments;
+- accepted-history progression;
+- cross-domain coordination.
+
+Future Authority Domain Commitment profiles sharing the
+registered domain must use disjoint canonical payload
+representations.
+
+Production resource-exhaustion limits remain deferred.
+
+`Prospective identity != accepted structural authority`
+
+`Historical identity != mutable configuration`
+
+`Stable Authority Identity != Authority Domain Commitment`
