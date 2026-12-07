@@ -46,13 +46,26 @@ Initial scope includes:
   `FME-TOPOLOGY-ADDRESS-DESCRIPTOR-V1`;
 - canonical baseline topology descriptor serialization;
 - deterministic path and exact-state consistency verification;
-- canonical descriptor rejection and conformance fixtures.
+- canonical descriptor rejection and conformance fixtures;
+- baseline Stable Authority Identity profile
+  `FME-AUTHORITY-STABLE-IDENTITY-V1`;
+- typed prospective Primary Trunk identity material;
+- canonical FMEI identity payload encoding;
+- historical typed SRA identity preservation;
+- explicit declaration, HashHelix Profile, topology, and
+  identity hash-suite binding;
+- deterministic prospective Authority Domain identity
+  derivation through registered cryptographic primitives.
 
 The initial scope does not include:
 
 - HashHelix accepted-event authority;
 - operational Authority Domain materialization;
-- Stable Authority Identity;
+- descendant Stable Authority Identity derivation;
+- recognition of prospective identities as accepted authority;
+- operational HashHelix Profile validation;
+- accepted structural transition execution;
+- Authority Domain Commitments;
 - MMR history commitments;
 - authenticated state trees;
 - Proof Capsules;

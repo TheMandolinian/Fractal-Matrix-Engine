@@ -194,29 +194,49 @@ serializable.
 
 ## Phase 015 — Stable Authority Domain Identity Derivation
 
-Candidate objective:
+Implementation status: **IMPLEMENTED**
 
-Define deterministic Stable Authority Identity for a materialized Authority
-Domain from canonical authority-bound material.
+The implemented baseline profile is:
 
-Potential dependencies include:
+`FME-AUTHORITY-STABLE-IDENTITY-V1`
 
-- SRA identity;
-- namespace;
-- accepted materialization declaration;
-- FER Profile;
-- HashHelix Profile;
-- Topology Address Descriptor;
-- structural relationship context;
-- cryptographic suite identity.
+Phase 015 establishes deterministic prospective Primary
+Trunk identity derivation from:
 
-The exact production identity formula remains subject to reconnaissance.
+- retained historical typed Stable SRA Identity;
+- exact opaque Primary Trunk declaration material;
+- declared HashHelix Profile identifier;
+- canonical topology descriptor;
+- explicitly selected registered identity hash suite.
+
+The implementation introduces canonical FMEI payload
+encoding and reuses the registered Authority Domain
+preimage and digest pipeline.
+
+Implementation merge anchor: `7f8b054`.
+
+The exact production contract is defined in:
+
+`conformance/authority-identity-v1/AUTHORITY_IDENTITY_V1.md`
 
 Preserve:
 
 - topology position != Stable Authority Identity
 - human-readable name != Stable Authority Identity
 - physical location != Stable Authority Identity
+- prospective identity != accepted structural authority
+- declared HashHelix Profile != validated HashHelix Profile
+- Stable Authority Identity != Authority Domain Commitment
+
+Descendant identity derivation, authorization, operational
+profile validation, accepted structural authority, and
+operational materialization remain unimplemented.
+
+The original candidate roadmap anticipated identity
+derivation for materialized Authority Domains. The
+implemented baseline is deliberately narrower and
+precedes structural acceptance.
+
 
 ---
 
@@ -245,6 +265,34 @@ Preserve:
 - topology changes are accepted history
 - structural authority changes must remain replayable
 - local implementation order does not create structural authority
+
+### Phase 015 Dependency Reconciliation
+
+Phase 015 provides prospective Primary Trunk identity
+derivation, not accepted structural authority.
+
+Phase 016 reconnaissance must determine the required
+dependency order among:
+
+- descendant identity derivation;
+- structural declaration acceptance;
+- authorization verification;
+- operational HashHelix Profile validation;
+- duplicate operational materialization prevention;
+- accepted structural transition semantics.
+
+No transition class may assume that these deferred
+capabilities already exist.
+
+Transition classes requiring unavailable dependencies
+must be deferred, narrowed, or assigned to a separate
+bounded implementation phase.
+
+The Phase 016 candidate title does not authorize
+implementation of every listed transition class.
+
+The final Phase 016 contract remains subject to
+repository evidence and whitepaper grounding.
 
 ---
 

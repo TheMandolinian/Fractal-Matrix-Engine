@@ -18,6 +18,7 @@ This index is the chronological implementation ledger for FME phases 001–100.
 | 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |
 | 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `20bc6ae` |
 | 014 | Topology Address Descriptor Canonical Contract | SEALED | `77c4afd` | `3b60ef3` | `95e8a58` |
+| 015 | Stable Authority Domain Identity Derivation | IMPLEMENTED | `7f8b054` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |
 
 The distinct anchor-repair lifecycle begins with Phase 006. For phases that
 predate that lifecycle, a dash in the Anchor Repair column means that no
@@ -173,8 +174,22 @@ See:
 
 `phase 014/closeout.md`
 
+## Phase 015 — Stable Authority Domain Identity Derivation
+
+Establishes deterministic prospective Primary Trunk identity
+derivation through canonical identity material and registered
+cryptographic primitives while preserving historical Stable
+SRA Identity.
+
+Identity derivation does not establish accepted structural
+authority or operational materialization.
+
+See:
+
+`phase 015/closeout.md`
+
 ## Current Position
 
 Last sealed phase: **014**
 
-Current phase: **none**
+Current phase: **015**
