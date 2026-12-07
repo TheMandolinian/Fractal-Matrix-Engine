@@ -41,7 +41,12 @@ Initial scope includes:
 - baseline Primary Trunk declaration profile
   `FME-PRIMARY-TRUNK-DECLARATION-V1`;
 - typed prospective Primary Trunk declarations;
-- deterministic declaration validation and rejection.
+- deterministic declaration validation and rejection;
+- profile-aware Topology Address Descriptor contract
+  `FME-TOPOLOGY-ADDRESS-DESCRIPTOR-V1`;
+- canonical baseline topology descriptor serialization;
+- deterministic path and exact-state consistency verification;
+- canonical descriptor rejection and conformance fixtures.
 
 The initial scope does not include:
 
