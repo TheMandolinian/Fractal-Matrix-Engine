@@ -241,3 +241,87 @@ Production resource-exhaustion limits remain deferred.
 `Historical identity != mutable configuration`
 
 `Stable Authority Identity != Authority Domain Commitment`
+
+## FME-STRUCTURAL-OPERATION-V1
+
+Status: **implemented canonical prospective operation / not accepted authority**
+
+Phase 016 freezes and implements:
+
+- typed `StructuralOperationV1`;
+- typed `StructuralOperationErrorV1`;
+- validated prospective Primary Trunk identity material retention;
+- versioned canonical FMEO operation encoding;
+- explicit prospective Primary Trunk operation discriminator;
+- exact nested Phase 015 FMEI payload preservation;
+- unsigned 64-bit big-endian component length encoding;
+- immutable operation material access;
+- deterministic operation value semantics;
+- typed encoding error propagation;
+- private operation fields;
+- 30 positive canonical operation conformance vectors;
+- seven inherited malformed identity input cases;
+- repository-local secondary Python FMEO framing reproduction.
+
+The production encoder reuses the sealed Phase 015
+identity material encoder.
+
+No additional identity digest derivation is required.
+
+No new cryptographic domain, hash suite, commitment
+profile, or dependency is introduced.
+
+Only prospective Primary Trunk materialization
+operation encoding is implemented.
+
+The operation does not establish a resulting
+accepted structural lifecycle state.
+
+HashHelix Profile identifier validation remains
+syntactic only.
+
+Canonical FMEO bytes do not constitute a complete
+authorization target.
+
+Future authorization profiles must explicitly bind
+applicable policy identity, authorization-state
+context, and exact operation material.
+
+The inherited negative cases establish rejection
+before operation construction, not FMEO wire
+decoder rejection.
+
+The profile does not establish:
+
+- descendant structural operations;
+- descendant identity derivation;
+- standalone FMEO or FMEI decoding;
+- structural operation digest generation;
+- authorization policy implementation;
+- authorization evidence verification;
+- structural declaration acceptance;
+- operational HashHelix Profile validation;
+- deterministic placement allocation;
+- duplicate operational materialization prevention;
+- operational Authority Domain materialization;
+- accepted structural transition execution;
+- accepted-history progression;
+- Authority Domain Commitments;
+- cross-domain coordination;
+- cross-domain atomicity.
+
+Deployment-specific resource limits remain deferred.
+
+`Prospective structural operation != accepted structural transition`
+
+`Canonical operation bytes != authorization evidence`
+
+`Canonical operation encoding != operational materialization`
+
+`Operation equality != duplicate operational materialization`
+
+`Declared HashHelix Profile != validated HashHelix Profile`
+
+`Historical identity != mutable configuration`
+
+`Structural operation representation != accepted history`

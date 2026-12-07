@@ -240,25 +240,176 @@ precedes structural acceptance.
 
 ---
 
-## Phase 016 — Structural Transition Contract
+## Phase 016 — Canonical Prospective Structural Operation Contract
+
+Implementation status: **IMPLEMENTED**
+
+The implemented baseline profile is:
+
+`FME-STRUCTURAL-OPERATION-V1`
+
+Implementation merge anchor: `bd61123`.
+
+The original structural transition candidate was narrowed
+following repository reconnaissance and whitepaper review.
+
+Phase 016 establishes:
+
+- typed prospective Primary Trunk structural operations;
+- validated Phase 015 identity material retention;
+- versioned canonical FMEO encoding;
+- exact nested FMEI payload preservation;
+- explicit operation discriminator;
+- deterministic value and encoding semantics;
+- normative conformance and regression enforcement.
+
+The exact production contract is defined in:
+
+`conformance/structural-operation-v1/STRUCTURAL_OPERATION_V1.md`
+
+No new cryptographic domain, digest operation,
+hash suite, or dependency is introduced.
+
+Preserve:
+
+- prospective structural operation != accepted structural transition
+- canonical operation bytes != authorization evidence
+- canonical operation encoding != operational materialization
+- operation equality != duplicate operational materialization
+- structural operation representation != accepted history
+
+Phase 016 does not define an accepted resulting
+structural lifecycle state.
+
+Future authorization must not infer permission
+to reserve, activate, retire, migrate, reparent,
+or otherwise mutate structural state.
+
+The original transition classes remain deferred
+until their respective authority dependencies exist.
+
+---
+
+## Phase 017 — Structural Authorization Target Contract
 
 Candidate objective:
 
-Establish replayable authority-bearing transitions for structural state.
+Establish the exact canonical material to which
+structural authorization evidence may be bound.
 
-Candidate transition classes may eventually include:
+Reconnaissance must determine:
 
-- reserve;
-- materialize;
-- activate;
-- retire;
-- migrate;
-- reparent;
-- relationship creation;
-- relationship removal.
+- applicable authorization policy identity;
+- authorization-state context;
+- exact canonical structural operation binding;
+- governing authority context;
+- cryptographic domain and profile requirements;
+- deterministic field-boundary and rejection semantics;
+- whether additional explicit operation intent is required.
 
-A topology or identity transition must not exist solely as hidden mutable
-database, filesystem, runtime, or UI state.
+Phase 016 FMEO material is a prospective operation
+representation, not a complete authorization target.
+
+No policy validity, credential validity, signature
+validity, authorization success, or structural
+acceptance may be inferred from canonical encoding.
+
+The applicable policy and authorization-state
+references must have explicit normative semantics.
+
+If required dependencies remain unavailable,
+Phase 017 must be narrowed or subdivided.
+
+---
+
+## Phase 018 — Structural Authorization Policy and Evidence Contract
+
+Candidate objective:
+
+Establish deterministic structural authorization
+policy and evidence evaluation boundaries.
+
+Candidate areas include:
+
+- versioned authorization policy representation;
+- governing policy identification;
+- authorized principal and credential representation;
+- explicit operation scope;
+- threshold and approval semantics;
+- signature or other applicable evidence verification;
+- authorization-state binding;
+- replay-prevention requirements;
+- deterministic authorization rejection.
+
+Policy representation and evidence verification
+may require separate implementation phases.
+
+Preserve:
+
+- valid signature != sufficient authorization
+- sufficient authorization != structural acceptance
+- historical authorization state != mutable configuration
+
+No operation may be treated as authorized merely
+because its canonical representation is valid.
+
+---
+
+## Phase 019 — Structural Validation Foundation
+
+Candidate objective:
+
+Establish deterministic validation of prospective
+structural operations against applicable structural
+and governing context.
+
+Candidate areas include:
+
+- historical root and governing authority binding;
+- applicable accepted predecessor context;
+- operational HashHelix Profile validation;
+- deterministic topology placement;
+- duplicate and conflicting materialization prevention;
+- requested structural lifecycle-state semantics;
+- applicable relationship and ancestry requirements;
+- deterministic validation failure.
+
+Descendant identity derivation requires separate
+dependency reconciliation.
+
+Do not create circular dependencies between
+accepted structural events and identities derived
+from those events.
+
+Structural validation must not silently create
+accepted authority or operational materialization.
+
+Unavailable dependencies require narrowing,
+subdivision, or deferral.
+
+---
+
+## Phase 020 — Structural Acceptance Boundary
+
+Candidate objective:
+
+Establish an explicit deterministic boundary
+between prospective structural operations and
+accepted structural authority.
+
+Candidate areas include:
+
+- applicable authorization results;
+- applicable structural validation results;
+- deterministic acceptance and rejection;
+- governing acceptance authority;
+- accepted predecessor and ordering context;
+- explicit resulting structural lifecycle state;
+- retained replay evidence;
+- rejection without unauthorized state mutation.
+
+Acceptance must not invent a second event
+authority or sequencing mechanism.
 
 Preserve:
 
@@ -266,37 +417,37 @@ Preserve:
 - structural authority changes must remain replayable
 - local implementation order does not create structural authority
 
-### Phase 015 Dependency Reconciliation
+A topology or identity transition must not exist solely
+as hidden mutable database, filesystem, runtime, or UI state.
 
-Phase 015 provides prospective Primary Trunk identity
-derivation, not accepted structural authority.
+Root-level acceptance must remain explicitly
+governed without requiring an artificial
+ordinary operational parent.
 
-Phase 016 reconnaissance must determine the required
-dependency order among:
+HashHelix operational integration and accepted-event
+authority are prerequisites wherever applicable.
 
-- descendant identity derivation;
-- structural declaration acceptance;
-- authorization verification;
-- operational HashHelix Profile validation;
-- duplicate operational materialization prevention;
-- accepted structural transition semantics.
+Phase 020 must not claim operational acceptance
+if those prerequisites remain unavailable.
 
-No transition class may assume that these deferred
-capabilities already exist.
-
-Transition classes requiring unavailable dependencies
-must be deferred, narrowed, or assigned to a separate
-bounded implementation phase.
-
-The Phase 016 candidate title does not authorize
-implementation of every listed transition class.
-
-The final Phase 016 contract remains subject to
-repository evidence and whitepaper grounding.
+The final implementation boundary may require
+additional phases.
 
 ---
 
-## Phase 017 — Accepted History Leaf Contract
+# Deferred Original Phase 017-020 Candidates
+
+The following original roadmap objectives are retained
+for future dependency-grounded planning.
+
+Their previous phase numbers are historical candidate
+assignments, not active implementation assignments.
+
+They must not be implemented as authoritative history
+or state commitments before their applicable accepted
+authority dependencies are established.
+
+## Deferred Candidate — Accepted History Leaf Contract
 
 Candidate objective:
 
@@ -310,7 +461,7 @@ Preserve:
 - rejected candidate != accepted-history leaf
 - MMR does not create event authority
 
-Phase 017 should establish leaf semantics before the complete authenticated
+The future history-leaf phase should establish leaf semantics before the complete authenticated
 history accumulator is introduced.
 
 The final leaf schema must explicitly bind accepted local order and relevant
@@ -318,7 +469,7 @@ profile context without inventing a second sequencing mechanism.
 
 ---
 
-## Phase 018 — Baseline MMR History Commitment Profile
+## Deferred Candidate — Baseline MMR History Commitment Profile
 
 Candidate objective:
 
@@ -348,7 +499,7 @@ Preserve:
 
 ---
 
-## Phase 019 — Authenticated Derived-State Foundation
+## Deferred Candidate — Authenticated Derived-State Foundation
 
 Candidate objective:
 
@@ -371,7 +522,7 @@ The exact authenticated-state structure remains subject to reconnaissance.
 
 ---
 
-## Phase 020 — Authority Domain Commitment Profile
+## Deferred Candidate — Authority Domain Commitment Profile
 
 Candidate objective:
 
@@ -388,7 +539,7 @@ Candidate committed material may include:
 - predecessor commitment;
 - profile identifiers.
 
-The final schema must be determined through Phase 020 reconnaissance.
+The final schema must be determined through its future phase reconnaissance.
 
 Preserve:
 
@@ -408,11 +559,23 @@ Current candidate direction:
     -> 013 Primary Trunk declaration
     -> 014 topology descriptor
     -> 015 Stable Authority Domain identity
-    -> 016 structural transitions
-    -> 017 accepted-history leaf
-    -> 018 MMR authenticated history
-    -> 019 authenticated derived state
-    -> 020 Authority Domain commitment
+    -> 016 canonical prospective structural operation
+    -> 017 structural authorization target
+    -> 018 structural authorization policy and evidence
+    -> 019 structural validation foundation
+    -> 020 structural acceptance boundary
+
+Subject to established dependencies, later candidates include:
+
+    -> accepted-event and operational materialization integration
+    -> accepted-history leaf
+    -> MMR authenticated history
+    -> authenticated derived state
+    -> Authority Domain commitment
+
+This direction does not prescribe acceptance before
+its required governing and accepted-event authority
+mechanisms exist.
 
 This sequence is provisional.
 
