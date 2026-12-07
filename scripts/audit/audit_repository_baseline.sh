@@ -30,6 +30,12 @@ required_files=(
     "scripts/audit/audit_phase_011_sra_stable_identity.py"
     "scripts/audit/audit_phase_012_authority_materialization.py"
     "scripts/audit/audit_phase_013_primary_trunk.py"
+    "crates/fme-authority/tests/topology_address_v1.rs"
+    "scripts/conformance/generate_topology_address_v1.py"
+    "conformance/topology-address-v1/TOPOLOGY_ADDRESS_V1.md"
+    "scripts/audit/audit_phase_014_topology_address.py"
+    "crates/fme-authority/src/topology_address_v1.rs"
+    "conformance/topology-address-v1/topology-address-v1.tsv"
     "crates/fme-authority/src/primary_trunk_v1.rs"
     "crates/fme-authority/tests/primary_trunk_v1.rs"
     "conformance/primary-trunk-declaration-v1/PRIMARY_TRUNK_DECLARATION_V1.md"
@@ -370,6 +376,9 @@ PYTHONDONTWRITEBYTECODE=1 \
 
 PYTHONDONTWRITEBYTECODE=1 \
     python3 scripts/audit/audit_phase_013_primary_trunk.py
+
+PYTHONDONTWRITEBYTECODE=1 \
+    python3 scripts/audit/audit_phase_014_topology_address.py
 
 printf '%s\n' \
     "repository baseline audit: required files: PASS" \
