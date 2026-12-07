@@ -1,6 +1,6 @@
 # Phase 015 — Stable Authority Domain Identity Derivation
 
-Status: **IMPLEMENTED**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`PENDING_AFTER_DOCUMENTATION_MERGE`
+`1cafcb3`
 
 Anchor repair merge:
 
@@ -262,8 +262,17 @@ evidence requires it.
 The implementation merge anchor was obtained from Git
 after implementation PR #37 was squash-merged into main.
 
-The documentation and anchor-repair merge anchors
-must be recorded from actual Git-derived merge hashes.
+The documentation merge anchor was obtained from Git
+after documentation PR #38 was squash-merged into main.
+
+Documentation PR CI passed in 25 seconds.
+Documentation PR CI run: 47730232585.
+
+Documentation main-push CI passed in 27 seconds elapsed.
+Documentation main-push CI run: 47730440195.
+
+The anchor-repair merge remains pending until its
+corresponding merge actually exists.
 
 The final recording merge is administrative bookkeeping,
 not a fourth architectural lifecycle anchor.
