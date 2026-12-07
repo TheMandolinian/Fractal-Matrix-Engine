@@ -12,7 +12,7 @@ Documentation merge anchor:
 
 Anchor repair merge:
 
-`PENDING_AFTER_ANCHOR_REPAIR_MERGE`
+`6c18af8`
 
 ## Objective
 
@@ -271,8 +271,20 @@ Documentation PR CI run: 47730232585.
 Documentation main-push CI passed in 27 seconds elapsed.
 Documentation main-push CI run: 47730440195.
 
-The anchor-repair merge remains pending until its
-corresponding merge actually exists.
+The anchor-repair merge anchor was obtained from Git
+after anchor-repair PR #39 was squash-merged into main.
+
+Anchor-repair PR CI passed in 26 seconds.
+Anchor-repair PR CI run: 47731107373.
+
+Anchor-repair main-push CI passed in 27 seconds elapsed.
+Anchor-repair main-push CI run: 47731343346.
+
+Implementation, documentation, and anchor-repair
+ancestry was verified.
+
+The final recording change records the actual repair
+anchor and restores the universal pending-anchor prohibition.
 
 The final recording merge is administrative bookkeeping,
 not a fourth architectural lifecycle anchor.
