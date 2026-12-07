@@ -37,3 +37,10 @@ pub use authority_identity_v1::{
     AuthorityIdentityErrorV1, PrimaryTrunkIdentityMaterialV1, ProspectiveAuthorityIdentityV1,
     derive_authority_identity, encode_authority_identity_material,
 };
+
+pub mod structural_operation_v1;
+
+pub use structural_operation_v1::{
+    STRUCTURAL_OPERATION_MAGIC, STRUCTURAL_OPERATION_PROFILE_ID, STRUCTURAL_OPERATION_WIRE_VERSION,
+    StructuralOperationErrorV1, StructuralOperationV1, encode_structural_operation,
+};
