@@ -338,7 +338,7 @@ grep -Fxq 'Status: **SEALED**' "$phase_014" \
 
 phase_015="docs/phase-docs/phase-001-100/phase 015/closeout.md"
 
-grep -Fxq '| 015 | Stable Authority Domain Identity Derivation | SEALED | `7f8b054` | `1cafcb3` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |' "$phase_index" \
+grep -Fxq '| 015 | Stable Authority Domain Identity Derivation | SEALED | `7f8b054` | `1cafcb3` | `6c18af8` |' "$phase_index" \
     || fail "Phase 015 sealed ledger entry is incorrect"
 
 grep -Fxq 'Status: **SEALED**' "$phase_015" \
@@ -350,43 +350,14 @@ grep -Fxq 'Status: **SEALED**' "$phase_015" \
 [[ "$(awk '/^Documentation merge anchor:/{getline; getline; print; exit}' "$phase_015")" == '`1cafcb3`' ]] \
     || fail "Phase 015 documentation anchor is incorrect"
 
-[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_015")" == '`PENDING_AFTER_ANCHOR_REPAIR_MERGE`' ]] \
-    || fail "Phase 015 pending repair anchor is incorrect"
+[[ "$(awk '/^Anchor repair merge:/{getline; getline; print; exit}' "$phase_015")" == '`6c18af8`' ]] \
+    || fail "Phase 015 anchor-repair merge is incorrect"
 
-# Temporary Phase 015 lifecycle exception.
-# Permit only the exact pending anchor locations.
-
-python3 - <<'PHASE015_PENDING'
-from pathlib import Path
-from collections import Counter
-import re
-
-base = Path("docs/phase-docs/phase-001-100")
-
-expected = Counter({
-    ("index.md", "PENDING_AFTER_ANCHOR_REPAIR_MERGE"): 1,
-    ("phase 015/closeout.md", "PENDING_AFTER_ANCHOR_REPAIR_MERGE"): 1,
-})
-
-actual = Counter()
-
-for path in base.rglob("*"):
-    if path.is_file():
-        for marker in re.findall(
-            r"PENDING_AFTER_[A-Z0-9_]*",
-            path.read_text(encoding="utf-8"),
-        ):
-            actual[(str(path.relative_to(base)), marker)] += 1
-
-if actual != expected:
-    raise SystemExit(
-        f"Phase 015 pending lifecycle inventory: FAIL\n"
-        f"Expected: {expected}\n"
-        f"Actual: {actual}"
-    )
-
-print("Phase 015 controlled pending lifecycle inventory: PASS")
-PHASE015_PENDING
+if grep -RIn 'PENDING_AFTER_' \
+    docs/phase-docs/phase-001-100 >/dev/null
+then
+    fail "pending phase anchor remains in phase documentation"
+fi
 
 printf '%s\n' "repository baseline audit: lifecycle-anchor phase ledger semantics: PASS"
 
