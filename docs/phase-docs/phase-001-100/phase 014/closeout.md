@@ -1,6 +1,6 @@
 # Phase 014 — Topology Address Descriptor Canonical Contract
 
-Status: **IMPLEMENTED**
+Status: **SEALED**
 
 Implementation merge anchor:
 
@@ -8,7 +8,7 @@ Implementation merge anchor:
 
 Documentation merge anchor:
 
-`PENDING_AFTER_DOCUMENTATION_MERGE`
+`3b60ef3`
 
 Anchor repair merge:
 
@@ -166,7 +166,13 @@ Phase 015 — Stable Authority Domain Identity Derivation.
 The implementation merge anchor was obtained from Git
 after implementation PR #33 was squash-merged into main.
 
-Documentation and repair anchors remain pending until
-their corresponding merges actually exist.
+The documentation merge anchor was obtained from Git
+after documentation PR #34 was squash-merged into main.
+
+Documentation PR CI passed in 22 seconds.
+Documentation main-push CI passed in 31 seconds.
+
+The anchor-repair merge remains pending until its
+corresponding merge actually exists.
 
 No lifecycle anchor may be predicted or fabricated.

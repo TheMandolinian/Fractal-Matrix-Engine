@@ -17,7 +17,7 @@ This index is the chronological implementation ledger for FME phases 001–100.
 | 011 | SRA Stable Identity Derivation | SEALED | `e853dc9b` | `af953f60` | `7a0394cd` |
 | 012 | Authority Domain Materialization Boundary | SEALED | `52f12ae` | `ad0d55c` | `f296d85` |
 | 013 | Primary Trunk Declaration Contract | SEALED | `e4cdd25` | `0dc5825` | `20bc6ae` |
-| 014 | Topology Address Descriptor Canonical Contract | IMPLEMENTED | `77c4afd` | `PENDING_AFTER_DOCUMENTATION_MERGE` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |
+| 014 | Topology Address Descriptor Canonical Contract | SEALED | `77c4afd` | `3b60ef3` | `PENDING_AFTER_ANCHOR_REPAIR_MERGE` |
 
 The distinct anchor-repair lifecycle begins with Phase 006. For phases that
 predate that lifecycle, a dash in the Anchor Repair column means that no
@@ -175,6 +175,6 @@ See:
 
 ## Current Position
 
-Last sealed phase: **013**
+Last sealed phase: **014**
 
-Current phase: **014**
+Current phase: **none**
